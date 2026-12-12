@@ -95,6 +95,35 @@ export const site = {
   ] as Job[],
   projects: [
     {
+      title: "Notepad app",
+      blurb:
+        "A responsive full-stack notes app for creating, browsing, editing, and deleting notes, with timestamped cards and helpful rate-limit feedback.",
+      story:
+        "Notes flow: The home screen fetches the latest notes and displays them in a responsive card grid. Create opens a validated title-and-content form; saving posts the note and returns to the list. Opening a card loads its note by ID. The detail screen lets the user edit and save changes or confirm deletion before returning home. Toasts communicate success, errors, and rate-limit responses.\n\nState and interface: React local state tracks the list, loading and rate-limit states, editor fields, and save progress. React Router maps the home, create, and note-detail screens. Axios connects the frontend to Express CRUD endpoints; MongoDB with Mongoose stores each note and its timestamps. Upstash Redis rate limiting protects the API. Tailwind CSS 4 and DaisyUI provide a responsive dark interface, with Lucide icons and React Hot Toast feedback.",
+      stack: [
+        "React 19",
+        "Node.js",
+        "Express 5",
+        "MongoDB",
+        "Mongoose",
+        "React Router",
+        "Axios",
+        "Tailwind CSS 4",
+        "DaisyUI",
+        "Upstash Redis",
+        "Lucide React",
+        "React Hot Toast",
+      ],
+      year: "2026",
+      links: {
+        live: "https://notepad-app-mern-stack.vercel.app/",
+        source: "https://github.com/Souravbanerjeedata/note-app-mern",
+      },
+      featured: true,
+      image: "/project-images/notepad-app.jpg",
+      categories: ["Frontend", "Backend", "Fullstack"],
+    },
+    {
       title: "Food Order App",
       blurb:
         "QuickBite is a responsive food ordering app with searchable, filterable dishes, a shopping cart, and an order summary.",
@@ -178,38 +207,6 @@ export const site = {
       featured: true,
       image: "/project-images/arcade-nexus.jpg",
       categories: ["Frontend"],
-    },
-    {
-      title: "Cocktail Website",
-      blurb:
-        "Scroll-driven GSAP cocktail landing page with SplitText reveals, parallax, pinned sections, scroll-synced video, and a custom animated carousel.",
-      story:
-        "Scroll flow: GSAP ScrollTrigger maps scroll position to animation timelines. As the visitor moves down the page, it pins the hero, reveals SplitText headings, shifts parallax layers, and runs image-mask transitions. The video is synchronized to scroll progress, so its playback follows the visitor’s position.\n\nPage structure: React components organize the sections, while a custom carousel handles its own navigation. Tailwind CSS styles the responsive layouts, and Vite bundles the React app and animation code.",
-      stack: ["React", "GSAP", "ScrollTrigger", "Tailwind CSS", "Vite"],
-      year: "2025",
-      links: {
-        live: "https://cocktail-website-ivory.vercel.app/",
-        source: "https://github.com/Souravbanerjeedata/cocktail-website",
-      },
-      featured: true,
-      image: "/project-images/cocktail-website.png",
-      categories: ["Frontend"],
-    },
-    {
-      title: "To-Do App",
-      blurb:
-        "A modern cross-platform to-do app with real-time sync, dark/light themes, and clean task management — built with React Native, Expo, and Convex.",
-      story:
-        "Task flow: Creating, editing, completing, or deleting a task calls a typed Convex mutation. Convex queries provide the task data to the app and keep the list updated across devices as changes arrive.\n\nApp structure: Expo Router separates the Home and Settings tabs. A custom hook manages the light/dark theme state so the chosen theme stays consistent across screens. React Native renders the interface, with gradients and small interaction feedback around task actions.",
-      stack: ["React Native", "Expo", "TypeScript", "Convex", "Expo Router"],
-      year: "2026",
-      links: {
-        video: "https://lnkd.in/p/dH69fnpY",
-        source: "https://github.com/Souravbanerjeedata/to-do-app",
-      },
-      featured: true,
-      image: "/project-images/todo-app.png",
-      categories: ["Frontend", "Fullstack"],
     },
     {
       title: "Movie Surfing App",

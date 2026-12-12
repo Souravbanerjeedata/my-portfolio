@@ -7,6 +7,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   ArrowUp,
+  ChevronDown,
+  ChevronUp,
   Github,
   Home,
   Linkedin,
@@ -42,6 +44,8 @@ function ProjectActions({ project }: { project: Project }) {
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const reduceMotion = useReducedMotion();
+  const [stackExpanded, setStackExpanded] = useState(false);
+  const visibleStack = stackExpanded ? project.stack : project.stack.slice(0, 5);
   return (
     <motion.article
       id={`project-${index + 1}`}
@@ -91,10 +95,23 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </div>
         <p className="folio-project-blurb">{project.blurb}</p>
         <div className="folio-tags">
-          {project.stack.slice(0, 5).map((item) => (
+          {visibleStack.map((item) => (
             <span key={item}>{item}</span>
           ))}
-          {project.stack.length > 5 && <span>+{project.stack.length - 5}</span>}
+          {project.stack.length > 5 && (
+            <button
+              type="button"
+              className="folio-tags-toggle"
+              aria-expanded={stackExpanded}
+              onClick={() => setStackExpanded((expanded) => !expanded)}
+            >
+              {stackExpanded ? (
+                <>Show less <ChevronUp size={12} /></>
+              ) : (
+                <>+{project.stack.length - 5} more <ChevronDown size={12} /></>
+              )}
+            </button>
+          )}
         </div>
         {project.story && (
           <details className="folio-project-details">

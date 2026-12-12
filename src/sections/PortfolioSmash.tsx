@@ -111,7 +111,7 @@ function drawPortfolio(ctx: CanvasRenderingContext2D, width: number, height: num
   const cardWidth = (pageWidth - pad * 2 - gap * 2) / 3;
   const cardHeight = 118 * s;
   const cards = [
-    ["To-Do App", "REAL-TIME TASKS", "#14231f", "#47d6a0"],
+    ["Notepad app", "MERN NOTES APP", "#1b1526", "#d77be8"],
     ["Movie Surfing", "DISCOVER WHAT'S NEXT", "#1d1830", "#a78bfa"],
     ["Apple Invites", "GESTURE ANIMATIONS", "#17212e", "#68c8f2"],
   ];
