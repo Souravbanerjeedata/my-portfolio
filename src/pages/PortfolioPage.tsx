@@ -1,3 +1,4 @@
+import { Palette } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -254,6 +255,8 @@ export default sourav;`,
 }
 
 export function PortfolioPage({ archive = false }: { archive?: boolean }) {
+  const [palette, setPalette] = useState(() => Math.floor(Math.random() * 6));
+  const randomizePalette = () => setPalette(current => (current + 1 + Math.floor(Math.random() * 5)) % 6);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuHovered, setMenuHovered] = useState(false);
   const [menuFocused, setMenuFocused] = useState(false);
@@ -329,7 +332,7 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
   }, [archive]);
 
   return (
-    <div className="portfolio-v2">
+    <div className="portfolio-v2" data-palette={palette}>
       <div className="folio-ambient" aria-hidden="true">
         <span className="folio-ambient-glow folio-ambient-glow-a" />
         <span className="folio-ambient-glow folio-ambient-glow-b" />
@@ -355,9 +358,15 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
               <a key={target} href={archive ? `/${target}` : target}>{label}</a>
             ))}
           </nav>
+          <div className="folio-header-actions">
+          <button type="button" className="folio-palette-button" onClick={randomizePalette}
+            aria-label="Randomize color theme" title="Randomize color theme">
+            <Palette size={18} aria-hidden="true" />
+          </button>
           <a className="folio-resume" href={site.socials.resume} target="_blank" rel="noreferrer">
             Resume <ArrowUpRight size={14} />
           </a>
+          </div>
         </div>
       </header>
 
