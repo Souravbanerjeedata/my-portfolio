@@ -1,4 +1,7 @@
-import { Palette } from "lucide-react";
+import { ThemeStage, headlines } from "@/ThemeStage";
+import { useExperienceTheme } from "@/theme-experience";
+import { ThemeMenu } from "@/ThemeMenu";
+
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -255,8 +258,7 @@ export default sourav;`,
 }
 
 export function PortfolioPage({ archive = false }: { archive?: boolean }) {
-  const [palette, setPalette] = useState(() => Math.floor(Math.random() * 6));
-  const randomizePalette = () => setPalette(current => (current + 1 + Math.floor(Math.random() * 5)) % 6);
+  const { theme } = useExperienceTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuHovered, setMenuHovered] = useState(false);
   const [menuFocused, setMenuFocused] = useState(false);
@@ -329,10 +331,10 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
     }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, [archive]);
+  }, [archive, theme.id]);
 
   return (
-    <div className="portfolio-v2" data-palette={palette}>
+    <div className="portfolio-v2">
       <div className="folio-ambient" aria-hidden="true">
         <span className="folio-ambient-glow folio-ambient-glow-a" />
         <span className="folio-ambient-glow folio-ambient-glow-b" />
@@ -359,10 +361,7 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
             ))}
           </nav>
           <div className="folio-header-actions">
-          <button type="button" className="folio-palette-button" onClick={randomizePalette}
-            aria-label="Randomize color theme" title="Randomize color theme">
-            <Palette size={18} aria-hidden="true" />
-          </button>
+          <ThemeMenu />
           <a className="folio-resume" href={site.socials.resume} target="_blank" rel="noreferrer">
             Resume <ArrowUpRight size={14} />
           </a>
@@ -370,6 +369,7 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
         </div>
       </header>
 
+      {scrolled && <ThemeMenu floating />}
       {scrolled && (
         <div
           className={`folio-floating-menu${menuVisible ? " is-open" : ""}`}
@@ -465,6 +465,7 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
       ) : (
         <main id="top">
           <section className="folio-hero">
+            
             <motion.div
               className="folio-hero-orbit"
               aria-hidden="true"
@@ -475,18 +476,24 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
               <span className="folio-orbit-ring folio-orbit-ring-b" />
               <span className="folio-orbit-core" />
             </motion.div>
-            <div className="folio-hero-copy" data-reveal="left">
+            <div className="folio-hero-copy">
               <p className="folio-hero-identity">Sourav Banerjee · Full Stack Developer</p>
               <p className="folio-kicker">
                 <span /> OPEN TO JUNIOR & INTERNSHIP ROLES
               </p>
-              <h1>
-                I make the
-                <br />
-                web <em>work</em>
-                <br />
-                for people<span className="folio-period">.</span>
-              </h1>
+              {theme.id === "original" ? (
+                <h1>
+                  <span className="theme-headline-line">I make the</span>
+                  <span className="theme-headline-line">web <em>work</em></span>
+                  <span className="theme-headline-line">for people<span className="folio-period">.</span></span>
+                </h1>
+              ) : (
+                <h1>
+                  <span className="theme-headline-line">{headlines[theme.id][0]}</span>
+                  <span className="theme-headline-line"><em>{headlines[theme.id][1]}</em></span>
+                  <span className="theme-headline-line">{headlines[theme.id][2]}<span className="folio-period">.</span></span>
+                </h1>
+              )}
               <div className="folio-hero-foot">
                 <p>
                   MERN stack developer building thoughtful web and mobile experiences. Currently deepening backend fundamentals and DSA.
@@ -505,7 +512,7 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
                 Kolkata or remote
               </div>
             </div>
-            <div data-reveal="right" className="folio-hero-terminal"><CodeTerminal /></div>
+            <ThemeStage><CodeTerminal /></ThemeStage>
           </section>
 
           <section className="folio-intro-band" id="about" data-reveal="rise">

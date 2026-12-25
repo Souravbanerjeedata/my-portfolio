@@ -1,0 +1,122 @@
+html[data-theme] .portfolio-v2 .theme-stage {
+  position:relative; margin:0; min-width:0; overflow:hidden; isolation:isolate;
+  grid-column:var(--terminal-column,auto); grid-row:var(--terminal-row,auto);
+  min-height:clamp(300px,37vw,520px); display:flex; flex-direction:column;
+  justify-content:space-between; padding:20px; color:var(--theme-ink);
+  border:1px solid var(--theme-accent); background:var(--theme-base);
+}
+.theme-stage-index,.theme-stage figcaption { position:relative; z-index:2; display:flex; justify-content:space-between; gap:12px; font:600 10px/1.4 ui-monospace,monospace; letter-spacing:.15em; }
+.theme-stage figcaption span:last-child { font-size:22px; line-height:1; }
+.theme-stage-geometry,.theme-stage-photo { position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; }
+.theme-stage-geometry .theme-artwork { position:relative; z-index:1; width:65%; color:var(--theme-accent); animation:stage-float 7s ease-in-out infinite; }
+.theme-stage-shape-a,.theme-stage-shape-b { position:absolute; pointer-events:none; }
+.theme-stage-photo img { width:100%; height:100%; object-fit:cover; }
+.theme-stage-photo::after { content:""; position:absolute; inset:55% 0 0; background:linear-gradient(transparent,var(--theme-base)); opacity:.75; }
+.theme-stage:has(.theme-stage-photo) .theme-stage-index,.theme-stage:has(.theme-stage-photo) figcaption { color:white; text-shadow:0 1px 5px #000; }
+@keyframes stage-float { 50% { transform:translateY(-4%) rotate(3deg); } }
+@keyframes stage-glitch { 0%,90%,100% { transform:translate(0); } 92% { transform:translate(-4px,2px); } 95% { transform:translate(4px,-2px); } }
+@keyframes stage-spin { to { transform:rotate(360deg); } }
+@keyframes stage-wave { 50% { transform:translateX(5%) scale(1.04); } }
+html[data-theme="editorial"] .theme-stage { max-width:680px; width:100%; justify-self:center; aspect-ratio:1.65; border:8px solid var(--theme-base)!important; outline:1px solid var(--theme-muted); }
+html[data-theme="editorial"] .theme-stage-photo { inset:0 0 0 32%; }
+html[data-theme="editorial"] .theme-stage-index,html[data-theme="editorial"] .theme-stage figcaption { mix-blend-mode:difference; }
+html[data-theme="editorial"] .folio-hero { padding-top:35px!important; }
+html[data-theme="editorial"] .folio-hero h1 { font-size:clamp(64px,11vw,150px)!important; line-height:.85!important; }
+html[data-theme="editorial"] .folio-project-grid .folio-project-card:first-child { grid-column:1/-1!important; display:grid!important; grid-template-columns:1.3fr 1fr; }
+html[data-theme="neon"] .theme-stage { background:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff0c 5px 6px),linear-gradient(145deg,var(--theme-base),var(--theme-surface)); clip-path:polygon(0 0,100% 0,100% 85%,86% 100%,0 100%); }
+html[data-theme="neon"] .theme-stage-geometry .theme-artwork { width:78%; filter:drop-shadow(5px 0 var(--theme-second)); animation:stage-glitch 3s linear infinite; }
+html[data-theme="neon"] .theme-stage-shape-a { width:70%; height:70%; border:1px solid var(--theme-second); transform:rotate(45deg); }
+html[data-theme="neon"] .folio-project-grid .folio-project-card:nth-child(even) { margin-top:45px; }
+html[data-theme="blueprint"] .theme-stage { background-color:var(--theme-surface); background-image:linear-gradient(#55dcff35 1px,transparent 1px),linear-gradient(90deg,#55dcff35 1px,transparent 1px); background-size:24px 24px; }
+html[data-theme="blueprint"] .theme-stage-geometry .theme-artwork { width:72%; animation:none; }
+html[data-theme="blueprint"] .theme-stage-shape-a { inset:12%; border:1px dashed var(--theme-accent); }
+html[data-theme="blueprint"] .folio-project-grid .folio-project-card { border-style:dashed!important; }
+html[data-theme="botanical"] .theme-stage { width:min(100%,440px); justify-self:center; border-radius:48% 48% 10px 10px; padding-top:32px; }
+html[data-theme="botanical"] .theme-stage-photo { inset:12% 8% 12%; border-radius:50% 50% 12px 12px; }
+html[data-theme="botanical"] .folio-project-grid { align-items:start; }
+html[data-theme="botanical"] .folio-project-grid .folio-project-card:nth-child(even) { margin-top:52px; }
+html[data-theme="solar"] .theme-stage { background:radial-gradient(circle at center,#ffcf4a 0 12%,#ff9138 13% 25%,#713314 26% 40%,var(--theme-base) 65%); border-radius:50%; aspect-ratio:1; min-height:0; width:min(100%,490px); justify-self:center; }
+html[data-theme="solar"] .theme-stage-geometry .theme-artwork { color:#fff0d4; width:85%; animation:stage-spin 35s linear infinite; }
+html[data-theme="solar"] .folio-project-grid .folio-project-card { border-bottom:4px solid var(--theme-accent)!important; }
+html[data-theme="mono"] .theme-stage { background:var(--theme-ink); color:var(--theme-base); border:0; }
+html[data-theme="mono"] .theme-stage-geometry .theme-artwork { display:none; }
+html[data-theme="mono"] .theme-stage-geometry::after { content:"SB"; font:900 clamp(100px,20vw,300px)/.8 Arial,sans-serif; letter-spacing:-.13em; padding-right:.13em; }
+html[data-theme="mono"] .folio-project-grid .folio-project-card { border-bottom:1px solid var(--theme-muted)!important; }
+html[data-theme="ocean"] .theme-stage { background:linear-gradient(160deg,#0c556b,var(--theme-base) 70%); border-radius:45% 45% 18% 18%; }
+html[data-theme="ocean"] .theme-stage-geometry .theme-artwork { width:85%; color:var(--theme-second); animation:stage-wave 5s ease-in-out infinite; }
+html[data-theme="ocean"] .theme-stage-shape-a { width:75%; aspect-ratio:1; border-radius:50%; border:1px solid var(--theme-accent); }
+html[data-theme="ocean"] .folio-project-grid .folio-project-card { border-radius:38px!important; }
+html[data-theme="bauhaus"] .theme-stage { background:var(--theme-base); border:3px solid var(--theme-ink); }
+html[data-theme="bauhaus"] .theme-stage-geometry .theme-artwork { color:var(--theme-ink); width:65%; animation:none; }
+html[data-theme="bauhaus"] .theme-stage-shape-a { width:46%; aspect-ratio:1; background:var(--theme-accent); border-radius:50%; left:8%; top:15%; }
+html[data-theme="bauhaus"] .theme-stage-shape-b { width:45%; aspect-ratio:1; background:var(--theme-second); right:5%; bottom:10%; }
+html[data-theme="lavender"] .theme-stage { border-radius:42% 42% 28% 28%; max-width:520px; width:100%; justify-self:center; }
+html[data-theme="lavender"] .theme-stage-photo { inset:7%; border-radius:46% 46% 25% 25%; }
+html[data-theme="lavender"] .theme-stage-index,html[data-theme="lavender"] .theme-stage figcaption { justify-content:center; }
+html[data-theme="lavender"] .folio-project-grid .folio-project-card:nth-child(3n+1) { grid-column:1/-1!important; }
+html[data-theme] .folio-hero h1 .theme-headline-line { display:block; }
+html[data-theme] .folio-hero h1 .theme-headline-line em { font-style:inherit; }
+@media(max-width:800px) {
+  html[data-theme] .portfolio-v2 .theme-stage { grid-column:auto; grid-row:auto; width:100%; min-height:260px; }
+  html[data-theme] .folio-project-grid .folio-project-card:first-child { grid-column:auto!important; display:flex!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .theme-stage-geometry .theme-artwork,.theme-stage-shape-a,.theme-stage-shape-b { animation:none!important; }
+}
+
+/* Each direction changes the reading order and the work presentation. */
+@media(min-width:801px) {
+  html[data-theme] .portfolio-v2 main:not(.folio-archive) { display:flex; flex-direction:column; }
+  html[data-theme] .portfolio-v2 main > .folio-hero { order:0; }
+  html[data-theme] .portfolio-v2 main > .folio-intro-band { order:1; }
+  html[data-theme] .portfolio-v2 main > .folio-work { order:2; }
+  html[data-theme] .portfolio-v2 main > .folio-experience { order:3; }
+  html[data-theme] .portfolio-v2 main > .folio-skills { order:4; }
+  html[data-theme] .portfolio-v2 main > .folio-activity { order:5; }
+  html[data-theme] .portfolio-v2 main > .folio-contact { order:6; }
+  html[data-theme="terminal"] .portfolio-v2 main > .folio-skills,
+  html[data-theme="blueprint"] .portfolio-v2 main > .folio-skills { order:1; }
+  html[data-theme="terminal"] .portfolio-v2 main > .folio-work,
+  html[data-theme="blueprint"] .portfolio-v2 main > .folio-work { order:3; }
+  html[data-theme="terminal"] .portfolio-v2 main > .folio-intro-band,
+  html[data-theme="blueprint"] .portfolio-v2 main > .folio-intro-band { order:2; }
+  html[data-theme="neon"] .portfolio-v2 main > .folio-work,
+  html[data-theme="solar"] .portfolio-v2 main > .folio-work,
+  html[data-theme="bauhaus"] .portfolio-v2 main > .folio-work { order:1; }
+  html[data-theme="neon"] .portfolio-v2 main > .folio-intro-band,
+  html[data-theme="solar"] .portfolio-v2 main > .folio-intro-band,
+  html[data-theme="bauhaus"] .portfolio-v2 main > .folio-intro-band { order:2; }
+  html[data-theme="ocean"] .portfolio-v2 main > .folio-experience { order:1; }
+  html[data-theme="ocean"] .portfolio-v2 main > .folio-intro-band { order:3; }
+  html[data-theme="lavender"] .portfolio-v2 main > .folio-contact { order:4; }
+  html[data-theme="lavender"] .portfolio-v2 main > .folio-skills { order:5; }
+  html[data-theme="lavender"] .portfolio-v2 main > .folio-activity { order:6; }
+
+  html[data-theme="terminal"] .portfolio-v2 .folio-project-grid,
+  html[data-theme="mono"] .portfolio-v2 .folio-project-grid { grid-template-columns:1fr!important; }
+  html[data-theme="terminal"] .portfolio-v2 .folio-project-grid .folio-project-card,
+  html[data-theme="mono"] .portfolio-v2 .folio-project-grid .folio-project-card {
+    display:grid!important; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:center;
+  }
+  html[data-theme="terminal"] .portfolio-v2 .folio-project-grid .folio-project-card:nth-child(even),
+  html[data-theme="mono"] .portfolio-v2 .folio-project-grid .folio-project-card:nth-child(even) { grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); }
+  html[data-theme="terminal"] .folio-project-card:nth-child(even) .folio-project-image,
+  html[data-theme="mono"] .folio-project-card:nth-child(even) .folio-project-image { order:2; }
+  html[data-theme="blueprint"] .portfolio-v2 .folio-project-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+  html[data-theme="neon"] .portfolio-v2 .folio-project-grid { gap:38px!important; }
+  html[data-theme="solar"] .portfolio-v2 .folio-project-grid .folio-project-card:first-child,
+  html[data-theme="bauhaus"] .portfolio-v2 .folio-project-grid .folio-project-card:first-child,
+  html[data-theme="ocean"] .portfolio-v2 .folio-project-grid .folio-project-card:first-child { grid-column:1/-1!important; }
+  html[data-theme="solar"] .folio-project-grid .folio-project-card:first-child,
+  html[data-theme="ocean"] .folio-project-grid .folio-project-card:first-child { display:grid!important; grid-template-columns:1.3fr 1fr; align-items:center; }
+  html[data-theme="bauhaus"] .portfolio-v2 .folio-project-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+  html[data-theme="botanical"] .portfolio-v2 .folio-project-grid { grid-template-columns:1.2fr .8fr!important; }
+  html[data-theme="editorial"] .folio-header-inner { display:grid!important; grid-template-columns:1fr auto; height:auto!important; padding:15px 0; }
+  html[data-theme="editorial"] .folio-top-nav { grid-column:1/-1; grid-row:2; justify-content:center; }
+  html[data-theme="editorial"] .folio-header-actions { grid-column:2; grid-row:1; }
+  html[data-theme="mono"] .folio-header-inner { border-bottom:2px solid var(--theme-ink); }
+  html[data-theme="blueprint"] .folio-header-inner { border-bottom:1px dashed var(--theme-accent); }
+  html[data-theme="bauhaus"] .folio-header-inner { flex-direction:row-reverse; }
+  html[data-theme="ocean"] .folio-header-inner { flex-direction:row-reverse; }
+  html[data-theme="lavender"] .folio-header-inner { border-radius:50px; background:var(--theme-surface); padding:0 18px; }
+}

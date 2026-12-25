@@ -1,0 +1,23 @@
+html[data-theme] .theme-picker .theme-picker-icon-panel {
+  width:max-content; max-width:calc(100vw - 24px); max-height:none;
+  padding:8px; overflow:visible;
+}
+.theme-picker .theme-picker-icon-grid {
+  display:grid; grid-template-columns:repeat(5,38px); gap:5px;
+}
+html[data-theme] .theme-picker .theme-picker-icon-option {
+  position:relative; display:grid; place-items:center; width:38px; height:38px;
+  padding:3px; border:1px solid transparent; border-radius:9px;
+}
+.theme-swatch-icon { display:block; width:30px; height:30px; margin:0!important; }
+.theme-swatch-check {
+  position:absolute; right:-2px; bottom:-2px; width:14px; height:14px;
+  display:grid; place-items:center; border-radius:50%; color:var(--theme-base);
+  background:var(--theme-accent); border:1px solid var(--theme-base);
+}
+.theme-swatch-check svg { margin:0!important; color:inherit!important; }
+@media(max-width:360px) {
+  .theme-picker .theme-picker-icon-grid { grid-template-columns:repeat(4,34px); gap:4px; }
+  html[data-theme] .theme-picker .theme-picker-icon-option { width:34px; height:34px; }
+  .theme-swatch-icon { width:27px; height:27px; }
+}

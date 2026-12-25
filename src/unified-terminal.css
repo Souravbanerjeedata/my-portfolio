@@ -1,0 +1,62 @@
+/* The same live typing terminal adapts to every visual theme. */
+html[data-theme] .portfolio-v2 main > .folio-hero {
+  grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;
+}
+html[data-theme="editorial"] .portfolio-v2 main > .folio-hero {
+  grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;
+  gap:clamp(24px,4vw,64px)!important;
+}
+html[data-theme] .portfolio-v2 main > .folio-hero > .folio-hero-copy {
+  grid-column:1!important; grid-row:1!important;
+  display:flex!important; flex-direction:column; align-items:flex-start!important; text-align:left!important;
+}
+html[data-theme] .portfolio-v2 main > .folio-hero > .engineering-terminal {
+  display:block!important; grid-column:2!important; grid-row:1!important;
+  width:100%; min-width:0; max-width:560px; padding:0; overflow:visible;
+  justify-self:center; align-self:center;
+  animation:engineering-float 5s ease-in-out infinite;
+}
+html[data-theme="neon"] .portfolio-v2 main > .folio-hero,
+html[data-theme="solar"] .portfolio-v2 main > .folio-hero,
+html[data-theme="bauhaus"] .portfolio-v2 main > .folio-hero {
+  grid-template-columns:minmax(0,.9fr) minmax(0,1fr)!important;
+}
+html[data-theme="neon"] .portfolio-v2 main > .folio-hero > .folio-hero-copy,
+html[data-theme="solar"] .portfolio-v2 main > .folio-hero > .folio-hero-copy,
+html[data-theme="bauhaus"] .portfolio-v2 main > .folio-hero > .folio-hero-copy { grid-column:2!important; }
+html[data-theme="neon"] .portfolio-v2 main > .folio-hero > .engineering-terminal,
+html[data-theme="solar"] .portfolio-v2 main > .folio-hero > .engineering-terminal,
+html[data-theme="bauhaus"] .portfolio-v2 main > .folio-hero > .engineering-terminal { grid-column:1!important; }
+html[data-theme="editorial"] .portfolio-v2 .folio-hero :is(.folio-hero-foot,.folio-hero-actions,.folio-location) {
+  align-items:flex-start; justify-content:flex-start; text-align:left;
+}
+html[data-theme="editorial"] .portfolio-v2 .folio-hero .theme-headline-line { display:block; }
+html[data-theme="editorial"] .portfolio-v2 .folio-hero .theme-headline-line + .theme-headline-line::before { content:none; }
+html[data-theme] .portfolio-v2 .engineering-terminal .folio-code-window {
+  min-height:clamp(250px,28vw,380px)!important; width:100%; overflow:hidden;
+}
+html[data-theme="neon"] .portfolio-v2 main > .folio-hero .folio-hero-copy h1,
+html[data-theme="neon"] .portfolio-v2 main > .folio-hero .folio-hero-copy h1 :is(span,em) {
+  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+  font-weight:650!important; font-style:normal!important;
+  letter-spacing:0!important; word-spacing:normal!important; line-height:1.2!important;
+}
+html[data-theme="neon"] {
+  --theme-heading:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+  --theme-body:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+}
+@media(max-width:600px) {
+  html[data-theme] .portfolio-v2 main > .folio-hero {
+    grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)!important; gap:12px!important;
+  }
+  html[data-theme="neon"] .portfolio-v2 main > .folio-hero,
+  html[data-theme="solar"] .portfolio-v2 main > .folio-hero,
+  html[data-theme="bauhaus"] .portfolio-v2 main > .folio-hero { grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important; }
+  html[data-theme="editorial"] .portfolio-v2 main > .folio-hero { grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)!important; gap:12px!important; }
+  html[data-theme] .portfolio-v2 .engineering-terminal .folio-code-window { min-height:135px!important; height:135px; }
+  html[data-theme] .portfolio-v2 .engineering-terminal .folio-code-window pre { font-size:8px; padding:5px; overflow:hidden; }
+  html[data-theme] .portfolio-v2 .engineering-terminal .folio-code-status { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme] .portfolio-v2 main > .folio-hero > .engineering-terminal { animation:none!important; }
+}

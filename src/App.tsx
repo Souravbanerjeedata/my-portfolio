@@ -1,3 +1,4 @@
+import { ExperienceThemeProvider } from "@/theme-experience";
 import { useCallback, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
@@ -9,6 +10,7 @@ export function App() {
   const finishLoading = useCallback(() => setLoading(false), []);
 
   return (
+    <ExperienceThemeProvider>
     <BrowserRouter>
       <Analytics />
       {loading && <Loader onDone={finishLoading} />}
@@ -23,6 +25,7 @@ export function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
+    </ExperienceThemeProvider>
   );
 }
 
