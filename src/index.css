@@ -1889,3 +1889,6 @@ body::after { display: none !important; }
 }
 .portfolio-v2 .folio-tags-toggle:hover { border-color:rgba(166,203,255,.34); background:rgba(166,202,255,.15); color:#f4f8ff; }
 .portfolio-v2 .folio-tags-toggle:focus-visible { outline:2px solid #8bbaff; outline-offset:2px; }
+
+/* Match the 80% browser zoom preferred for the portfolio. */
+html { zoom: 0.8; }
