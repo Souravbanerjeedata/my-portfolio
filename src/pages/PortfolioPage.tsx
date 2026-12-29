@@ -17,6 +17,8 @@ import {
   Home,
   Linkedin,
   MapPin,
+  Menu,
+  X,
   Play,
 } from "lucide-react";
 import { site, type Project } from "@/config/site";
@@ -260,6 +262,9 @@ export default sourav;`,
 export function PortfolioPage({ archive = false }: { archive?: boolean }) {
   const { theme } = useExperienceTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const mobileNavButtonRef = useRef<HTMLButtonElement>(null);
   const [menuHovered, setMenuHovered] = useState(false);
   const [menuFocused, setMenuFocused] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -272,6 +277,28 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
   const featuredProjects = site.projects.slice(0, 4);
   const moreProjects = site.projects.slice(4);
 
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMobileNavOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileNavOpen(false);
+        mobileNavButtonRef.current?.focus();
+      }
+    };
+    const media = window.matchMedia("(max-width: 700px)");
+    const onResize = () => { if (!media.matches) setMobileNavOpen(false); };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", onKey);
+    media.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", onKey);
+      media.removeEventListener("change", onResize);
+    };
+  }, [mobileNavOpen]);
   useEffect(() => {
     const updateScrollState = () => {
       const mobile = window.matchMedia("(max-width: 700px)").matches;
@@ -340,7 +367,7 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
         <span className="folio-ambient-glow folio-ambient-glow-b" />
         <span className="folio-ambient-glow folio-ambient-glow-c" />
       </div>
-      <header className="folio-header">
+      <header ref={headerRef} className="folio-header">
         <div className="folio-header-inner">
           <a
             className="folio-wordmark"
@@ -349,7 +376,7 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
           >
             <b>Sourav</b>
           </a>
-          <nav className="folio-top-nav" aria-label="Main navigation">
+          <nav id="portfolio-main-nav" className={`folio-top-nav${mobileNavOpen ? " mobile-nav-open" : ""}`} aria-label="Main navigation">
             {[
               ["About", "#about"],
               ["Projects", "#work"],
@@ -357,9 +384,20 @@ export function PortfolioPage({ archive = false }: { archive?: boolean }) {
               ["Tech Stack", "#skills"],
               ["Contact", "#contact"],
             ].map(([label, target]) => (
-              <a key={target} href={archive ? `/${target}` : target}>{label}</a>
+              <a key={target} href={archive ? `/${target}` : target} onClick={() => setMobileNavOpen(false)}>{label}</a>
             ))}
           </nav>
+          <button
+            ref={mobileNavButtonRef}
+            className="folio-mobile-nav-toggle"
+            type="button"
+            aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileNavOpen}
+            aria-controls="portfolio-main-nav"
+            onClick={() => setMobileNavOpen(open => !open)}
+          >
+            {mobileNavOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
           <div className="folio-header-actions">
           <ThemeMenu />
           <a className="folio-resume" href={site.socials.resume} target="_blank" rel="noreferrer">
