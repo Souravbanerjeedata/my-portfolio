@@ -21,3 +21,32 @@ html[data-theme] .theme-picker .theme-picker-icon-option {
   html[data-theme] .theme-picker .theme-picker-icon-option { width:34px; height:34px; }
   .theme-swatch-icon { width:27px; height:27px; }
 }
+
+/* Touch layouts keep the picker beside the scrolling navigation controls. */
+@media (max-width:700px) {
+  html[data-theme] .folio-header .theme-picker { display:none!important; }
+  html[data-theme] .theme-picker-floating {
+    top:max(10px, env(safe-area-inset-top, 0px));
+    left:max(10px, env(safe-area-inset-left, 0px));
+  }
+  html[data-theme] .theme-picker-floating .theme-picker-trigger {
+    width:44px; height:44px; touch-action:manipulation;
+  }
+  html[data-theme] .theme-picker .theme-picker-icon-panel {
+    left:0; right:auto; top:calc(100% + 8px);
+    padding:10px; max-width:calc(100vw - 24px);
+    box-sizing:border-box;
+  }
+  html[data-theme] .theme-picker .theme-picker-icon-grid {
+    grid-template-columns:repeat(4,44px); gap:6px;
+  }
+  html[data-theme] .theme-picker .theme-picker-icon-option {
+    width:44px; height:44px; padding:5px; touch-action:manipulation;
+  }
+  .theme-swatch-icon { width:32px; height:32px; }
+}
+@media (max-width:240px) {
+  html[data-theme] .theme-picker .theme-picker-icon-grid {
+    grid-template-columns:repeat(3,44px);
+  }
+}
