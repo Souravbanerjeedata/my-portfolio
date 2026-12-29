@@ -51,7 +51,7 @@ export function ThemeMenu({floating=false}:{floating?:boolean}) {
     </button>
     {open && <div className="theme-picker-panel theme-picker-icon-panel" role="group" aria-label="Available themes">
       <div className="theme-picker-options theme-picker-icon-grid">
-        {themes.map(option=><button type="button" key={option.id} aria-label={option.name}
+        {themes.map(option=><button type="button" key={option.id} aria-label={option.name} title={option.name}
           aria-pressed={theme.id===option.id} className="theme-picker-option theme-picker-icon-option"
           onClick={()=>{selectTheme(option.id);close();trigger.current?.focus();}}>
           <PaletteSwatch theme={option}/>

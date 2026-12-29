@@ -53,7 +53,7 @@ html[data-theme="bauhaus"] .theme-stage-shape-b { width:45%; aspect-ratio:1; bac
 html[data-theme="lavender"] .theme-stage { border-radius:42% 42% 28% 28%; max-width:520px; width:100%; justify-self:center; }
 html[data-theme="lavender"] .theme-stage-photo { inset:7%; border-radius:46% 46% 25% 25%; }
 html[data-theme="lavender"] .theme-stage-index,html[data-theme="lavender"] .theme-stage figcaption { justify-content:center; }
-html[data-theme="lavender"] .folio-project-grid .folio-project-card:nth-child(3n+1) { grid-column:1/-1!important; }
+
 html[data-theme] .folio-hero h1 .theme-headline-line { display:block; }
 html[data-theme] .folio-hero h1 .theme-headline-line em { font-style:inherit; }
 @media(max-width:800px) {

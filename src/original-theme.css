@@ -56,3 +56,98 @@ html[data-theme="original"] .portfolio-v2 .folio-kicker { margin:0!important; }
   html[data-theme="original"] .portfolio-v2 .folio-hero .folio-hero-copy > h1 { font-size:clamp(40px,10vw,64px)!important; }
   html[data-theme="original"] .portfolio-v2 .folio-header-inner { width:calc(100% - 28px); height:auto!important; }
 }
+
+/* Stack the introduction and animated terminal on small screens. */
+@media (max-width:600px) {
+  html[data-theme][data-theme] .portfolio-v2 main > .folio-hero {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    gap:24px!important;
+    align-items:start!important;
+    min-height:0!important;
+  }
+  html[data-theme][data-theme] .portfolio-v2 main > .folio-hero > .folio-hero-copy {
+    display:flex!important; flex-direction:column!important;
+    grid-column:1!important; grid-row:1!important;
+    min-width:0; width:100%; gap:8px;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .folio-hero .folio-hero-copy > :is(h1,.folio-hero-identity,.folio-kicker,.folio-hero-foot,.folio-location) {
+    grid-column:auto!important; grid-row:auto!important;
+  }
+  html[data-theme][data-theme] .portfolio-v2 main > .folio-hero > :is(.engineering-terminal,.engineering-stage) {
+    display:flex!important; grid-column:1!important; grid-row:2!important;
+    width:100%!important; max-width:480px!important; min-width:0;
+    max-height:none!important; align-self:start; justify-self:center;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .engineering-terminal .folio-code-window {
+    height:auto; min-height:140px!important;
+  }
+}
+@media (min-width:801px) {
+  html[data-theme="bauhaus"] .portfolio-v2 .folio-project-grid .folio-project-card:first-child,
+  html[data-theme="lavender"] .portfolio-v2 .folio-project-grid .folio-project-card:first-child {
+    grid-column:auto!important;
+    min-width:0;
+  }
+}
+@media (max-width:700px) {
+  html[data-theme][data-theme] .portfolio-v2 .folio-header-inner {
+    display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+    align-items:center; justify-content:space-between!important;
+    width:calc(100% - 24px)!important; max-width:100%; margin:0 auto!important;
+    min-height:52px; height:auto!important; padding:5px 0!important; gap:8px!important;
+    box-sizing:border-box;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .folio-header .folio-wordmark {
+    display:inline-flex!important; visibility:visible!important; opacity:1!important; pointer-events:auto!important;
+    flex:0 0 auto!important; margin:0!important;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .folio-header .folio-wordmark b {
+    font-size:clamp(18px,4.8vw,26px)!important;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .folio-header .folio-header-actions {
+    display:none!important;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .folio-header .folio-top-nav {
+    display:flex!important; flex:0 1 auto!important; order:initial!important;
+    width:auto!important; min-width:0; margin:0 0 0 auto!important;
+    align-items:center; justify-content:flex-start!important;
+    flex-wrap:nowrap!important; overflow-x:auto; scrollbar-width:none;
+    padding:0!important; gap:2px!important;
+    border:0!important; background:transparent!important;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .folio-header .folio-top-nav::-webkit-scrollbar {
+    display:none;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .folio-header .folio-top-nav a {
+    flex:0 0 auto; white-space:nowrap; min-height:36px!important;
+    padding:4px clamp(3px,1.1vw,7px)!important;
+    font-size:clamp(10px,2.7vw,14px)!important; line-height:1.2;
+  }
+}
+@media (max-width:700px) {
+  html[data-theme][data-theme] .portfolio-v2 .folio-header {
+    display:block!important; visibility:visible!important;
+    position:relative!important;
+  }
+  html[data-theme][data-theme] .portfolio-v2 .folio-header .folio-wordmark b {
+    color:var(--theme-accent)!important;
+  }
+}
+@media (max-width:700px) {
+  html[data-theme][data-theme][data-theme] .portfolio-v2 .folio-header .folio-top-nav {
+    border:0!important; border-radius:0!important; background:transparent!important;
+    box-shadow:none!important; gap:clamp(4px,1.3vw,10px)!important;
+  }
+  html[data-theme][data-theme][data-theme] .portfolio-v2 .folio-header .folio-top-nav a {
+    position:relative; border:0!important; border-radius:0!important;
+    background:transparent!important; box-shadow:none!important; text-shadow:none!important;
+    color:var(--theme-muted)!important;
+    padding:8px 2px!important; min-height:36px!important;
+  }
+  html[data-theme][data-theme][data-theme] .portfolio-v2 .folio-header .folio-top-nav a:hover,
+  html[data-theme][data-theme][data-theme] .portfolio-v2 .folio-header .folio-top-nav a:focus-visible {
+    color:var(--theme-accent)!important;
+    text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px;
+  }
+}

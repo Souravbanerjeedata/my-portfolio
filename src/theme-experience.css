@@ -164,3 +164,24 @@ html[data-theme="lavender"] .theme-loader-art { animation:theme-pulse 3s ease-in
   html[data-theme] .portfolio-v2 [data-reveal].is-visible,
   html[data-theme] .theme-loader-art { animation:none!important; }
 }
+
+@media (max-width:700px) {
+  html[data-theme][data-theme] .theme-loader {
+    align-items:center; text-align:center;
+    padding:max(20px, env(safe-area-inset-top, 0px)) 20px max(20px, env(safe-area-inset-bottom, 0px));
+    box-sizing:border-box;
+  }
+  html[data-theme][data-theme] .theme-loader header {
+    justify-content:center; width:100%;
+  }
+  html[data-theme][data-theme] .theme-loader-center {
+    display:grid; place-items:center; align-content:center;
+    width:100%; margin:0; min-height:0;
+  }
+  html[data-theme][data-theme] .theme-loader-name {
+    text-align:center; justify-self:center;
+  }
+  html[data-theme][data-theme] .theme-loader footer {
+    width:min(100%, 420px); margin:0 auto;
+  }
+}
